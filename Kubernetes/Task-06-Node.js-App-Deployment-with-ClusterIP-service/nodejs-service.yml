@@ -4,9 +4,10 @@ metadata:
   name: nodejs-service
   namespace: ivolve-task06
 spec:
-  type: ClusterIP
+  type: NodePort
   selector:
     app: nodejs-app
   ports:
     - port: 80
       targetPort: 3000
+      nodePort: 30080

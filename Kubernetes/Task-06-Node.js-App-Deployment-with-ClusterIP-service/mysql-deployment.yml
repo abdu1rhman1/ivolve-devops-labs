@@ -7,6 +7,9 @@ metadata:
 spec:
   replicas: 1
 
+  strategy:
+    type: Recreate
+
   selector:
     matchLabels:
       app: mysql
@@ -18,14 +21,15 @@ spec:
 
     spec:
       tolerations:
-        - key: "node"
-          operator: "Equal"
-          value: "worker"
-          effect: "NoSchedule"
+        - key: node
+          operator: Equal
+          value: worker
+          effect: NoSchedule
 
       containers:
         - name: mysql
           image: mysql:8.0
+
           ports:
             - containerPort: 3306
 
@@ -41,3 +45,12 @@ spec:
                 configMapKeyRef:
                   name: nodejs-config
                   key: DB_NAME
+
+          volumeMounts:
+            - name: mysql-storage
+              mountPath: /var/lib/mysql
+
+      volumes:
+        - name: mysql-storage
+          persistentVolumeClaim:
+            claimName: mysql-pvc
